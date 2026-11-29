@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0f1a">
+<title>Sahaaya AI</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/static/sahaaya/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/static/sahaaya/icon-192.png">
+<link rel="stylesheet" href="/static/sahaaya/app.css?v=17">
+</head>
+<body>
+<div id="splash">
+  <div class="orb"></div>
+  <div class="word" id="word"></div>
+  <div class="wave"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="tag">Your business's voice agent, in every language</div>
+</div>
+
+<div id="app">
+  <!-- 1. login -->
+  <section class="screen center hidden" id="s-login">
+    <div class="brandmini"><span class="dot"></span>Sahaaya AI</div>
+    <h1>Welcome</h1>
+    <p class="muted">Log in with your mobile number. This device will be linked to it.</p>
+    <label class="field">Mobile number
+      <input id="mobile" inputmode="numeric" maxlength="14" placeholder="98450 12345" autocomplete="tel"></label>
+    <div id="otpbox" class="hidden">
+      <label class="field">Enter the 6-digit OTP sent to <b id="sentto"></b>
+        <input id="otp" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="one-time-code"></label>
+      <p class="note" style="margin-top:10px">Demo mode: no SMS is sent. Use OTP <b id="demootp"></b>.</p>
+    </div>
+    <div class="err" id="loginerr"></div>
+    <button class="btn primary block" id="loginbtn">Send OTP</button>
+    <button class="linkbtn hidden" id="changenum">Change mobile number</button>
+    <ol class="note howto" id="howto">
+      <li><b>Log in</b> with any mobile number (demo OTP is shown).</li>
+      <li><b>Pick your business</b>: small shop, or big company with an admin dashboard.</li>
+      <li><b>Set up by talking or typing</b> to the agent, in English, ಕನ್ನಡ, हिंदी or తెలుగు.</li>
+      <li><b>Call your agent</b> from the 📞 Phone tab (or another phone) and see the result on your dashboard.</li>
+    </ol>
+  </section>
+
+  <!-- 2. business type -->
+  <section class="screen hidden" id="s-type">
+    <div class="steps"><i class="on"></i><i></i><i></i></div>
+    <h1>What kind of business?</h1>
+    <div class="cards two">
+      <button class="card" data-type="small"><span class="ic">🏪</span><span><b>Small business</b>
+        <small>Shop, clinic, salon, repair center, kirana, restaurant…</small></span></button>
+      <button class="card" data-type="big"><span class="ic">🏢</span><span><b>Big business / company</b>
+        <small>Apps and companies with an admin dashboard: fintech, e-commerce, insurance, telecom…</small></span></button>
+    </div>
+  </section>
+
+  <!-- 3. needs -->
+  <section class="screen hidden" id="s-needs">
+    <div class="steps"><i class="on"></i><i class="on"></i><i></i></div>
+    <h1>What do you need?</h1>
+    <p class="muted">Pick everything that applies.</p>
+    <div class="cards" id="needlist"></div>
+    <div id="dashq" class="hidden" style="display:flex;flex-direction:column;gap:12px">
+      <h2>Where should customer details show?</h2>
+      <div class="cards two">
+        <button class="card on" data-dash="app"><span class="ic">📱</span><span><b>Sahaaya dashboard</b>
+          <small>See bookings and calls live in this app.</small></span></button>
+        <button class="card" data-dash="excel"><span class="ic">📗</span><span><b>Excel sheet too</b>
+          <small>Also download everything as an Excel file any time.</small></span></button>
+      </div>
+    </div>
+    <button class="btn primary block" id="needsnext" disabled>Continue</button>
+    <button class="btn ghost block" data-back="s-type">Back</button>
+  </section>
+
+  <!-- 4b. small business setup: talk to the agent -->
+  <section class="screen hidden" id="s-talk">
+    <div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+    <div class="setupbar"><button class="linkbtn" id="talkback">← Back</button>
+      <span><button class="linkbtn" id="talkrestart">Start over</button> · <button class="linkbtn" id="talklogout">Log out</button></span></div>
+    <h1>Set up your agent</h1>
+    <p class="muted">Choose your language, then tell the agent about your shop in one go: name, what to do on calls, days and hours, break, slot length, what to note from customers, prices, address, and the agent's name. It asks for anything you missed, confirms once, and opens your dashboard.
+      <b id="setupprog" style="color:var(--brand2)"></b></p>
+    <div id="setupstart" class="box" style="display:flex;flex-direction:column;gap:14px">
+      <h3 style="margin:0">Which language do you want to speak?</h3>
+      <div class="chips one" id="setuplangs">
+        <button data-v="en" class="on">English</button><button data-v="kn">ಕನ್ನಡ</button><button data-v="hi">हिंदी</button><button data-v="te">తెలుగు</button></div>
+      <div class="micpick"><select id="micsel1"></select><button class="btn" id="mictest1">🎙️ Test mic</button></div>
+      <div class="level wide"><div id="miclvl1"></div></div>
+      <button class="btn primary block" id="voicestart">🎤 Talk with voice</button>
+      <button class="btn ghost block" id="typestart">⌨️ Type instead</button>
+    </div>
+    <div class="voicebar hidden" id="voicebar"><span id="voicestate">🎤 Listening…</span>
+      <button class="linkbtn" id="voicestop">Stop voice</button></div>
+    <div class="chat" id="setupchat"></div>
+    <div class="composer">
+      <button class="micbtn" id="setupmic" title="Tap to speak, tap again to stop">🎤</button>
+      <input id="setuptext" placeholder="Tap 🎤 and speak, or type here" autocomplete="off">
+      <button class="btn" id="setupsend">Send</button>
+    </div>
+    <button class="btn primary block hidden" id="talkdone">✅ Finish &amp; open dashboard</button>
+  </section>
+
+  <!-- 4b. company setup: describe + admin credentials -->
+  <section class="screen hidden" id="s-company">
+    <div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+    <h1>Tell me about your company</h1>
+    <p class="muted">Speak or type in any language: what your company does and how support should work.</p>
+    <div class="chat" id="compchat" style="min-height:120px"></div>
+    <div class="composer">
+      <button class="micbtn" id="compmic" title="Tap to speak, tap again to stop">🎤</button>
+      <input id="comptext" placeholder="e.g. We run QuickKart, a shopping app. Help customers with KYC and orders." autocomplete="off">
+      <button class="btn" id="compsend">Send</button>
+    </div>
+    <div id="adminbox" class="hidden" style="display:flex;flex-direction:column;gap:14px">
+      <h2>Admin dashboard access</h2>
+      <p class="muted">Give the agent your admin dashboard address and admin key. It reads customer accounts, KYC and orders to
+        solve callers' problems. Deleting is always blocked.</p>
+      <label class="field">Admin dashboard address<input id="dashurl"></label>
+      <label class="field">Admin API key / password<input id="dashkey" type="password" autocomplete="off"></label>
+      <p class="note">Demo: the sample QuickKart admin dashboard is filled in. Its key is the sample one from the project.</p>
+      <div class="err" id="connerr"></div>
+      <button class="btn primary block" id="connbtn">Connect & finish</button>
+    </div>
+    <button class="btn ghost block hidden" id="compdone">Finish setup</button>
+  </section>
+
+  <!-- 5. home -->
+  <section class="hidden" id="s-home" style="flex:1;display:flex;flex-direction:column">
+    <div class="top"><div class="brandmini"><span class="dot"></span>Sahaaya AI</div><span class="muted" id="ownerline"></span></div>
+
+    <div class="pane" id="p-dash">
+      <div class="box numcard"><div><div class="muted" id="numlabel">Your agent's number</div><div class="n" id="mynum"></div>
+        <div class="muted" id="numname"></div></div><button class="btn primary" id="gocall">📞 Call it</button></div>
+      <div class="box"><h3>📲 Calling phone</h3>
+        <p class="muted">On another phone (same Wi-Fi), open this page. It is only for calling your agent: dial the number above and talk.</p>
+        <p style="margin-top:8px;font-size:18px"><b id="callurl"></b></p></div>
+      <div id="dash-small" class="hidden" style="display:flex;flex-direction:column;gap:16px">
+        <div class="box"><h3 style="display:flex;justify-content:space-between;align-items:center">📋 Bookings
+          <a class="btn ghost" id="xlsbtn" href="/api/service/bookings.csv" style="text-decoration:none;font-size:13px;padding:8px 12px">📗 Excel</a></h3><div id="bookings"></div></div>
+        <div class="box"><h3>🔔 Updates</h3><ul class="list" id="snotes"></ul></div>
+      </div>
+      <div id="dash-big" class="hidden" style="display:flex;flex-direction:column;gap:16px">
+        <div class="box"><h3>🔔 What the agent did in your dashboard</h3><ul class="list" id="cnotes"></ul></div>
+        <div class="box"><h3>🎫 Tickets & callbacks</h3><div id="ctickets"></div></div>
+        <a class="btn ghost" id="admlink" target="_blank">Open admin dashboard ↗</a>
+      </div>
+      <div class="box"><h3>☎️ Recent calls</h3><div id="recent"></div></div>
+    </div>
+
+    <div class="pane hidden" id="p-phone">
+      <div class="dial">
+        <div class="from" id="fromwrap">Calling from <select id="fromsel"></select></div>
+        <label class="field hidden" id="mynumwrap" style="width:100%;max-width:320px">Your mobile number
+          <input id="callerno" inputmode="numeric" maxlength="14" placeholder="98450 12345"></label>
+        <div class="langs" id="langs" title="Language you will speak">
+          <button data-lang="en" class="on">English</button><button data-lang="kn">ಕನ್ನಡ</button>
+          <button data-lang="hi">हिंदी</button><button data-lang="te">తెలుగు</button></div>
+        <input class="display" id="display" inputmode="tel" maxlength="16" placeholder="Enter number" autocomplete="off">
+        <div class="dispname" id="dispname"></div>
+        <div class="pad" id="pad"></div>
+        <div class="callrow"><span></span><button class="green" id="dialbtn" title="Call">📞</button><button class="del" id="delbtn" title="Delete">⌫</button></div>
+        <div class="contacts box"><h3>Sahaaya numbers</h3><div id="contacts"></div></div>
+      </div>
+    </div>
+
+    <div class="pane hidden" id="p-set">
+      <div class="box"><h3>Account</h3><p id="acct"></p></div>
+      <label class="box" style="display:flex;justify-content:space-between;align-items:center;gap:12px">Dashboard language
+        <select id="dashlang" style="background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 10px">
+          <option value="en">English</option><option value="kn">ಕನ್ನಡ Kannada</option><option value="hi">हिंदी Hindi</option><option value="te">తెలుగు Telugu</option></select></label>
+      <div class="box" style="display:flex;flex-direction:column;gap:10px"><b>Microphone</b>
+        <div class="micpick"><select id="micsel2"></select><button class="btn" id="mictest2">🎙️ Test mic</button></div>
+        <div class="level wide"><div id="miclvl2"></div></div>
+        <span class="muted" style="font-size:13px">Speak while testing: the bar must move. Don't use "Stereo Mix": it isn't a microphone.</span></div>
+      <button class="btn block" id="redo">Change business setup</button>
+      <label class="box" style="display:flex;justify-content:space-between;align-items:center">Hands-free calls (just talk)
+        <input type="checkbox" id="handsfree" checked></label>
+      <a class="btn ghost block" href="/classic" style="text-align:center;text-decoration:none">Open advanced settings</a>
+      <button class="btn ghost block" id="logout">Log out</button>
+      <button class="btn ghost block" id="freshstart" style="border-color:#f8717166;color:#fca5a5">🎬 Start fresh (new user, for the video)</button>
+      <p class="muted" id="installhint" style="font-size:13px">Install: in Chrome or Edge open the menu → “Install app” (desktop) or “Add to Home screen” (Android).</p>
+    </div>
+
+    <nav class="tabs">
+      <button data-pane="p-dash" class="on"><span>📊</span>Dashboard</button>
+      <button data-pane="p-phone"><span>📞</span>Phone</button>
+      <button data-pane="p-set"><span>⚙️</span>Settings</button>
+    </nav>
+  </section>
+</div>
+
+<!-- in-call screen -->
+<div id="incall" class="hidden">
+  <div class="avatar" id="avatar">🎧</div>
+  <div class="callname" id="cname"></div>
+  <div class="muted" id="cnum"></div>
+  <div class="callstate" id="cstate">Calling…</div>
+  <div class="level"><div id="level"></div></div>
+  <div class="captions" id="captions"></div>
+  <div class="typeline"><input id="typed" placeholder="…or type what you'd say" autocomplete="off"><button class="btn" id="typesend">Send</button></div>
+  <div class="controls hidden" id="ringctl">
+    <button class="red" id="declinebtn" title="Decline">📞</button>
+    <button class="green" id="answerbtn" title="Answer">📞</button>
+  </div>
+  <div class="controls" id="callctl">
+    <button class="ctl" id="mutebtn"><span>🔇</span><small>Mute</small></button>
+    <button class="red" id="hangup" title="End call">📞</button>
+    <button class="ctl hidden" id="pttbtn"><span>🎤</span><small>Hold</small></button>
+    <button class="ctl" id="spkbtn"><span>🔊</span><small>Speaker</small></button>
+  </div>
+</div>
+<script src="/static/sahaaya/app.js?v=17"></script>
+</body>
+</html>

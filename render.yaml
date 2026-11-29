@@ -1,0 +1,17 @@
+# Render blueprint: one free web service runs Sahaaya + the sample QuickKart dashboard (at /quickkart).
+# Keys are NOT stored here: add SARVAM_API_KEY / NVIDIA_API_KEY in the Render dashboard (Environment).
+services:
+  - type: web
+    name: sahaaya-ai
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/status
+    envVars:
+      - key: MOUNT_SAMPLE_DASHBOARD
+        value: "1"
+      - key: TZ
+        value: Asia/Kolkata
+      - key: SARVAM_API_KEY
+        sync: false
+      - key: NVIDIA_API_KEY
+        sync: false

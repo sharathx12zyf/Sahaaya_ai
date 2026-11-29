@@ -1,0 +1,11 @@
+.env
+data
+.git
+__pycache__
+eval/report*.json
+
+node_modules
+.venv
+certs
+*.log
+

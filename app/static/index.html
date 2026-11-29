@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sahaaya AI – Voice Agent for Businesses</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">◉</span> Sahaaya AI <small>voice agent for every business</small></div>
+  <nav>
+    <button class="tab active" data-tab="service">📞 Service Center</button>
+    <button class="tab" data-tab="connect">🔗 Dashboard Connect</button>
+  </nav>
+</header>
+<div id="keybanner" class="banner hidden"></div>
+
+<main>
+  <!-- ===================== CALL PANEL (shared) ===================== -->
+  <section class="card call" id="callpanel">
+    <h2 id="calltitle">Talk to the agent</h2>
+    <p class="muted" id="callhint">Pretend you are a customer calling the shop. Speak in any language.</p>
+    <div class="row">
+      <label>Calling as
+        <select id="caller"></select>
+      </label>
+      <label>Greeting language
+        <select id="lang"></select>
+      </label>
+    </div>
+    <div class="row"><label>Caller's mobile (optional — a real phone call gives this automatically)
+      <input id="callerphone" inputmode="numeric" maxlength="13" placeholder="e.g. 98450 12345"></label></div>
+    <div class="row">
+      <button id="startbtn" class="primary">📞 Start call</button>
+      <button id="endbtn" class="danger hidden">End call</button>
+      <span id="callstate" class="pill">idle</span>
+    </div>
+    <div id="mic" class="mic hidden">
+      <div class="meter"><div id="level"></div></div>
+      <label class="switch"><input type="checkbox" id="handsfree" checked> Hands-free (just talk, you can interrupt)</label>
+      <button id="ptt" class="hidden">🎤 Hold to talk</button>
+    </div>
+    <div id="chat" class="chat"></div>
+    <form id="typeform" class="row hidden">
+      <input id="typed" placeholder="…or type what the caller says" autocomplete="off">
+      <button>Send</button>
+    </form>
+    <details class="trace"><summary>What the agent did (live)</summary><div id="trace"></div></details>
+  </section>
+
+  <!-- ===================== SECTION 1: SERVICE CENTER ===================== -->
+  <section class="panel" id="service">
+    <div class="card">
+      <h2>1 · Set up your agent — just talk to it <small class="muted" id="shopname"></small></h2>
+      <p class="muted">Tell Sahaaya what you need, in any language, like you'd tell a new employee. It asks questions and sets
+        itself up. e.g. <i>“I run a mobile repair shop. Give 1-hour slots, be available 24/7, book customers and show me their
+        name, mobile and problem. If they ask the price, say please visit once for checking, then we give a quotation.”</i></p>
+      <div id="setupchat" class="chat"></div>
+      <div class="row">
+        <button id="setupmic">🎤 Hold & speak</button>
+        <form id="setupform" class="row grow"><input id="setuptext" autocomplete="off" placeholder="…or type to your setup assistant"><button>Send</button></form>
+      </div>
+      <div class="row wrap">
+        <button id="democall" class="primary">📞 Demo call (test it)</button>
+        <label class="switch"><input type="checkbox" id="active" checked> Agent active (answers calls)</label>
+        <label style="flex:0 1 150px">Agent voice<select id="agentgender"><option value="male">Male</option><option value="female">Female</option></select></label>
+        <label class="switch"><input type="checkbox" id="announce"> Say “AI assistant” in the greeting</label>
+        <button id="setupreset" title="Clear the setup conversation">Start over</button>
+        <label style="flex:0 1 220px">Quick start from a type<select id="btype"></select></label>
+      </div>
+      <div class="row wrap" id="voicepick"></div>
+      <div class="row wrap" style="display:none">
+      </div>
+      <p class="muted" style="font-size:12px">If a caller sincerely asks whether they're talking to a person, the agent always answers honestly.</p>
+    </div>
+    <div class="card"><h3>📋 Bookings <small class="muted">customer name, mobile and problem</small></h3><div id="bookings"></div></div>
+    <div class="card" id="schedcard">
+      <h2 id="schedtitle">Schedule</h2>
+      <div id="schedule" class="days"></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3 id="rectitle">Records</h3><div id="jobs"></div></div>
+      <div class="card"><h3>🔔 Notifications</h3><ul id="snotes" class="notes"></ul></div>
+    </div>
+    <div class="card"><h3>Tickets & callbacks</h3><div id="stickets"></div></div>
+    <div class="card"><h3>Recent calls</h3><div id="scalls"></div></div>
+    <div class="card"><h3>🛒 Items, services & prices <small class="muted">the agent answers only from this list</small></h3>
+      <div id="catalog"></div>
+      <form id="catform" class="row wrap"><input name="n" placeholder="Item / service" required><input name="p" placeholder="Price ₹" style="max-width:110px">
+        <input name="u" placeholder="Unit (1 kg, plate, visit)" style="max-width:190px"><input name="x" placeholder="Note (in stock, 30 min…)"><button>Add</button></form>
+    </div>
+    <details class="card"><summary><b>⚙️ Settings</b> (hours, what the agent can do, info it may tell callers)</summary>
+      <form id="settings" class="settings"></form>
+    </details>
+  </section>
+
+  <!-- ===================== SECTION 2: DASHBOARD CONNECT ===================== -->
+  <section class="panel hidden" id="connect">
+    <div class="card">
+      <h2>Your company</h2>
+      <p class="muted">Any company: e-commerce, fintech, insurance, telecom, logistics, education… Describe your company and how
+        support should work, <b>by voice in any language</b>. The agent sets itself up, and proposes rules for you to approve.</p>
+      <div class="row">
+        <button id="cdescmic">🎤 Hold & describe</button>
+        <form id="cdescform" class="row grow"><input id="cdesctext" autocomplete="off"
+          placeholder="e.g. हमारी कंपनी QuickKart एक online shopping app है। order late हो तो पहले status बताओ, फिर complaint लो।"><button>Set up</button></form>
+      </div>
+      <div id="cdescout" class="muted"></div>
+      <form id="profform" class="settings"></form>
+    </div>
+    <div class="card">
+      <h2>1 · Connect your dashboard</h2>
+      <p class="muted">Give your dashboard's API address and key, <b>or a Google Sheet / CSV link</b> if you don't have an API.
+        Sahaaya reads what your system can do and turns each action into something the agent can use.
+        <a id="demolink" target="_blank">Open the sample QuickKart dashboard ↗</a></p>
+      <form id="connform" class="row wrap">
+        <input name="base_url" placeholder="https://your-dashboard.com  or  Google Sheet link" required>
+        <input name="api_key" placeholder="API key (not needed for a sheet)">
+        <input name="key_header" value="X-API-Key" title="Header name for the key">
+        <button class="primary">Connect</button>
+      </form>
+      <div id="connstatus"></div>
+    </div>
+    <div class="card">
+      <h2>2 · What the agent may do</h2>
+      <p class="muted">Reading is allowed. Changing anything needs the caller's “yes”. Deleting is blocked. You decide.</p>
+      <div id="ops"></div>
+    </div>
+    <div class="card">
+      <h2>3 · Teach the agent — just talk, in any language</h2>
+      <p class="muted">Explain how to handle cases, like you'd explain to a new employee.
+        e.g. <i>“ಯಾರಾದರೂ KYC ಬಗ್ಗೆ ಕೇಳಿದರೆ, documents ಸರಿ ಇದ್ದರೆ recheck ಮಾಡಿ, photo blurry ಇದ್ದರೆ upload link ಕಳುಹಿಸಿ.”</i></p>
+      <div class="row">
+        <button id="teachmic">🎤 Hold & speak</button>
+        <form id="teachform" class="row grow"><input id="teachtext" placeholder="…or type your instruction" autocomplete="off"><button>Teach</button></form>
+      </div>
+      <div id="teachout" class="muted"></div>
+      <div id="rules"></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>🔔 Agent actions on your dashboard</h3><ul id="cnotes" class="notes"></ul></div>
+      <div class="card"><h3>Tickets & callbacks</h3><div id="ctickets"></div></div>
+    </div>
+    <div class="card"><h3>Recent calls</h3><div id="ccalls"></div></div>
+  </section>
+</main>
+<footer class="muted">Sahaaya · speech by Sarvam AI · reasoning by Sarvam / NVIDIA · phone numbers are masked in all logs</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>

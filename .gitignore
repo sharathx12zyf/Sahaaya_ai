@@ -1,0 +1,14 @@
+.env
+data/
+__pycache__/
+*.pyc
+.pytest_cache/
+eval/report*.json
+
+certs/
+*.log
+
+node_modules/
+.venv/
+/*.png
+

@@ -1,0 +1,17 @@
+{
+  "name": "Sahaaya AI",
+  "short_name": "Sahaaya",
+  "description": "Your business's voice agent, in every language",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0d0f1a",
+  "theme_color": "#0d0f1a",
+  "icons": [
+    { "src": "/static/sahaaya/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/static/sahaaya/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/static/sahaaya/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/static/sahaaya/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
