@@ -2,7 +2,7 @@
 
 | # | Requirement | Status |
 |---|---|---|
-| 1 | GitHub code, public | ✅ https://github.com/sharathx12zyf/Sahaaya_ai/tree/sahaaya-voice-agent |
+| 1 | GitHub code, public | ✅ https://github.com/sharathx12zyf/Sahaaya_ai |
 | 1 | `docker-compose.yml` (one command) | ✅ `docker compose up --build` → app :8000, sample dashboard :9000 |
 | 1 | Starts without secret keys, shows "key not set" | ✅ tested on a fresh download: main screen opens, yellow "key not set" banner |
 | 1 | ~300+ lines of own code | ✅ about 4,900 lines |
@@ -10,10 +10,8 @@
 | 3 | Pitch deck PDF (problem/solution, users, dependencies, launch plan) | ✅ `docs/Sahaaya-AI-pitch-deck.pdf` |
 | 4 | Live link (optional) | ✅ https://sahaaya-ai-ajyy.onrender.com (Render, built from the Dockerfile; kept awake by a GitHub Action) |
 
-## Two clicks before you submit
-1. **Default branch:** the repo opens on `main` (old code). On GitHub: **Settings → General → Default branch** →
-   choose **sahaaya-voice-agent** → **Update**. (Or submit the branch link above.)
-2. **Public:** Settings → General → bottom: Danger Zone → visibility must say **Public**.
+## Before you submit
+- The repository is **Public** and its default branch holds all the code.
 
 ## What was tested
 - Fresh clone from GitHub + clean `pip install` + no keys: the app opens and the unit tests pass (19/19).
